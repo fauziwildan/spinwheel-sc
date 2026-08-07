@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Sun, Moon, Maximize2, ExternalLink, Download, Upload, Globe, Sparkles } from 'lucide-react';
+import { Sun, Moon, Maximize2, Minimize2, ExternalLink, Download, Upload, Globe } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useWheel } from '../../contexts/WheelContext';
@@ -7,6 +7,7 @@ import { useSettings } from '../../contexts/SettingsContext';
 import { useFullscreen } from '../../hooks/useFullscreen';
 import { exportConfigJSON, importConfigJSON } from '../../utils/storage';
 import Button from '../UI/Button';
+import SCLogo from './SCLogo';
 import './Header.css';
 
 export default function Header() {
@@ -54,7 +55,7 @@ export default function Header() {
     <header className="app-header">
       <div className="header-brand">
         <div className="header-logo">
-          <Sparkles size={20} />
+          <SCLogo size={22} />
         </div>
         <div className="header-title-group">
           <h1>{t('appTitle')}</h1>
@@ -112,7 +113,7 @@ export default function Header() {
           variant="outline"
           size="sm"
           onClick={toggleFullscreen}
-          icon={Maximize2}
+          icon={isFullscreen ? Minimize2 : Maximize2}
           title={t('fullscreen')}
         />
 

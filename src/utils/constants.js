@@ -131,7 +131,7 @@ export const FONTS_LIST = [
 
 export const DICTIONARY = {
   id: {
-    appTitle: 'Spin Wheel',
+    appTitle: 'SC-Spinwheel',
     subtitle: 'Roda Putar Kustom Interaktif',
     spin: 'PUTAR!',
     spinning: 'Memutar...',
@@ -185,7 +185,7 @@ export const DICTIONARY = {
     viewModeBanner: '⚡ View Mode (Tampilan Display) - Realtime Synchronized',
   },
   en: {
-    appTitle: 'Spin Wheel',
+    appTitle: 'SC-Spinwheel',
     subtitle: 'Interactive Custom Wheel Spinner',
     spin: 'SPIN!',
     spinning: 'Spinning...',
