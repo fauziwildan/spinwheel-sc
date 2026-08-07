@@ -1,0 +1,78 @@
+.bg-customizer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.bg-type-tabs {
+  display: flex;
+  gap: 0.5rem;
+  background: var(--muted);
+  padding: 0.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.bg-type-tab-btn {
+  flex: 1;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  border-radius: calc(var(--radius-sm) - 2px);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.bg-type-tab-btn.active {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Gradient Presets Grid */
+.gradient-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.gradient-preset-card {
+  height: 36px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform var(--transition-fast);
+}
+
+.gradient-preset-card:hover {
+  transform: scale(1.08);
+}
+
+.gradient-preset-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* Image Upload Area */
+.bg-image-upload-box {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.bg-image-upload-box:hover {
+  border-color: var(--primary);
+}
+
+.bg-preview-thumbnail {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-top: 0.5rem;
+}
