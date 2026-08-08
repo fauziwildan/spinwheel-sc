@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { Trophy } from 'lucide-react';
+import { Trophy, Trash2, Check } from 'lucide-react';
 import { useWheel } from '../../contexts/WheelContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import Modal from '../UI/Modal';
@@ -8,7 +8,7 @@ import Button from '../UI/Button';
 import './ResultModal.css';
 
 export default function ResultModal({ isViewOnly: propIsViewOnly }) {
-  const { winnerResult, closeWinnerModal } = useWheel();
+  const { winnerResult, closeWinnerModal, removeItem } = useWheel();
   const { t } = useLanguage();
 
   const isViewOnly =
@@ -50,6 +50,17 @@ export default function ResultModal({ isViewOnly: propIsViewOnly }) {
 
   if (!winnerResult) return null;
 
+  const handleRemoveWinner = () => {
+    if (winnerResult && winnerResult.id) {
+      removeItem(winnerResult.id);
+    }
+    closeWinnerModal();
+  };
+
+  const handleContinue = () => {
+    closeWinnerModal();
+  };
+
   return (
     <Modal
       isOpen={!!winnerResult}
@@ -68,8 +79,11 @@ export default function ResultModal({ isViewOnly: propIsViewOnly }) {
 
         {!isViewOnly ? (
           <div className="winner-actions">
-            <Button variant="primary" size="lg" onClick={closeWinnerModal}>
-              {t('close')}
+            <Button variant="destructive" size="md" icon={Trash2} onClick={handleRemoveWinner}>
+              {t('removeWinner')}
+            </Button>
+            <Button variant="primary" size="md" icon={Check} onClick={handleContinue}>
+              {t('continue')}
             </Button>
           </div>
         ) : null}
