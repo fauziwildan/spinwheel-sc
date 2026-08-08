@@ -58,13 +58,19 @@ export default function SpinWheel({ isViewOnly = false }) {
     }
   }, [isViewOnly, spinEvent, spinToTarget, setGlobalIsSpinning]);
 
-  // Sync canvas redraw on items or theme changes
+  const pointerStyle = theme.pointerStyle || 'arrow';
+  const wheelSizePct = settings.wheelSize || 100;
+  const canvasSize = Math.round(500 * (wheelSizePct / 100));
+  const containerMaxWidth = Math.round(520 * (wheelSizePct / 100));
+  const stageMaxSize = Math.round(480 * (wheelSizePct / 100));
+
+  // Sync canvas redraw on items, theme, or wheel size changes
   useEffect(() => {
     const canvas = canvasRef.current;
     if (canvas) {
       drawWheel(canvas, items, theme);
     }
-  }, [items, theme]);
+  }, [items, theme, canvasSize]);
 
   const handleSpinClick = () => {
     if (isSpinning || items.length === 0) return;
@@ -76,11 +82,13 @@ export default function SpinWheel({ isViewOnly = false }) {
     }
   };
 
-  const pointerStyle = theme.pointerStyle || 'arrow';
-
   return (
-    <div className="wheel-container" ref={containerRef}>
-      <div className="wheel-stage">
+    <div
+      className="wheel-container"
+      ref={containerRef}
+      style={{ maxWidth: `${containerMaxWidth}px` }}
+    >
+      <div className="wheel-stage" style={{ maxWidth: `${stageMaxSize}px`, maxHeight: `${stageMaxSize}px` }}>
         {/* Top Pointer */}
         <div className={`wheel-pointer wheel-pointer-${pointerStyle}`} />
 
@@ -100,8 +108,8 @@ export default function SpinWheel({ isViewOnly = false }) {
         >
           <canvas
             ref={canvasRef}
-            width={500}
-            height={500}
+            width={canvasSize}
+            height={canvasSize}
             className="wheel-canvas"
           />
         </div>

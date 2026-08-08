@@ -119,6 +119,15 @@ export default function Controller() {
               onChange={(val) => updateSetting('spinDuration', val)}
               unit="s"
             />
+            <Slider
+              label={t('wheelSize')}
+              min={50}
+              max={150}
+              step={5}
+              value={settings.wheelSize || 100}
+              onChange={(val) => updateSetting('wheelSize', val)}
+              unit="%"
+            />
           </div>
         )}
 
